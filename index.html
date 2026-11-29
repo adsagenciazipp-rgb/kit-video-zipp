@@ -283,14 +283,15 @@ html { scroll-behavior: smooth }
     document.querySelector('#status .sec-head h2').textContent = 'Painel e Drive';
     document.querySelector('#status .sec-head p').textContent = 'Versão pública do kit: skills, aprendizados e como instalar. O status de cada máquina aparece só no painel local.';
     document.querySelector('nav.jump a[href="#status"]').textContent = 'Painel';
+    document.querySelector('#status .sec-head .eyebrow').textContent = 'Instalação';
   }
   if (S) {
     var v = (S.versao || '').match(/(\d{4})-(\d{2})-(\d{2})\s*(\d{2}):(\d{2})/);
     $('tc').textContent = v ? v[3] + '.' + v[2] + '.' + v[1].slice(2) + '  ' + v[4] + ':' + v[5] + ':00:00' : 'sem versão';
     $('m-maq').textContent = PUB ? 'versão pública' : (S.maquina || '?') + ' · ' + S.sistema;
     $('m-raiz').textContent = PUB ? S.skills.length + ' skills · ' + (S.projeto.length + S.atalhos.length) + ' no HD' : (S.raiz || 'nenhum conectado');
-    if (PUB) document.querySelector('.monitor dt:nth-of-type(2)').textContent = 'Acervo';
-    $('m-ger').textContent = S.gerado;
+    if (PUB) { document.querySelector('.monitor dt:nth-of-type(2)').textContent = 'Acervo'; document.querySelector('.monitor dt:nth-of-type(3)').textContent = 'Aprendizados'; }
+    $('m-ger').textContent = PUB ? (S.aprendizados.match(/^\s*(-|\d+\.)\s/gm) || []).length + ' linhas' : S.gerado;
     if (S.drive) $('btn-drive').href = S.drive;
   } else {
     $('sem-status').hidden = false;
