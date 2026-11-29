@@ -1,0 +1,424 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--PAGINA-->
+<title>Kit de Vídeo Zipp</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: régua de timeline no topo de cada seção; cabeçalho como monitor com o timecode da versão; conteúdo em coluna de 1120px. */
+:root {
+  --bg: #eceef2; --surface: #ffffff; --surface-2: #f5f6f8; --ink: #15171c; --muted: #596172; --line: #d4d8e0;
+  --accent: #b86e00; --accent-soft: #fbecd2; --on-accent: #1a1206;
+  --ok: #1d7f47; --warn: #a86400; --bad: #c03a13; --info: #2a63c9;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111318; --surface: #191c23; --surface-2: #20242c; --ink: #e8ebf0; --muted: #98a1b0; --line: #2b303a;
+  --accent: #f2b33d; --accent-soft: #3a2d14; --on-accent: #1a1206;
+  --ok: #43c97c; --warn: #f2b33d; --bad: #ff7350; --info: #74a6ff; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #191c23; --surface-2: #20242c; --ink: #e8ebf0; --muted: #98a1b0; --line: #2b303a;
+  --accent: #f2b33d; --accent-soft: #3a2d14; --on-accent: #1a1206;
+  --ok: #43c97c; --warn: #f2b33d; --bad: #ff7350; --info: #74a6ff; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); margin: 0 }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 0 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0 }
+a { color: var(--info) }
+code { font: 0.86em var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere }
+.eyebrow { font: 500 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted) }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+/* cabeçalho */
+.top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-block: 48px 28px }
+.top h1 { font-size: clamp(44px, 8vw, 88px); line-height: 0.92; font-stretch: 72%; font-weight: 800; letter-spacing: -0.01em }
+.top h1 span { color: var(--accent) }
+.top p { color: var(--muted); max-width: 52ch; margin: 14px 0 0; font-size: 16px }
+.monitor { background: #0c0d10; color: #f0f2f5; border-radius: var(--r); padding: 18px 20px; border: 1px solid #262a33 }
+.monitor .eyebrow { color: #8d95a3 }
+.tc { font: 500 clamp(26px, 4.2vw, 40px)/1.1 var(--mono); color: #f2b33d; letter-spacing: 0.02em; margin: 8px 0 12px; font-variant-numeric: tabular-nums }
+.monitor dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 13px }
+.monitor dt { color: #8d95a3 } .monitor dd { margin: 0; overflow-wrap: anywhere }
+
+/* régua */
+.ruler { height: 14px; margin: 44px 0 18px; border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 12px) bottom / 100% 6px no-repeat,
+              repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 120px) bottom / 100% 12px no-repeat; opacity: 0.9 }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px }
+.sec-head h2 { font-size: clamp(28px, 4vw, 40px); font-stretch: 80%; font-weight: 700 }
+.sec-head p { margin: 4px 0 0; color: var(--muted); max-width: 62ch }
+
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+nav.jump .in { max-width: 1120px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+nav.jump a { font: 500 13px var(--body); color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap }
+nav.jump a:hover { background: var(--surface); color: var(--ink) }
+
+/* status */
+.aviso { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r); padding: 12px 16px; margin-bottom: 16px }
+.cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 8px }
+.big { font: 700 34px/1 var(--display); font-stretch: 75%; font-variant-numeric: tabular-nums }
+.big small { font: 500 14px var(--body); color: var(--muted); margin-left: 4px }
+.bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--surface-2) }
+.bar i { display: block }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted) }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { font: 500 12px/1 var(--mono); padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap }
+.chip.bad { border-color: var(--bad); color: var(--bad); background: transparent }
+.chip.ok { border-color: transparent }
+.small { font-size: 13px; color: var(--muted) }
+
+.acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px }
+.acao { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r); border: 1px dashed var(--line) }
+.acao b.k { font: 600 14px/1 var(--mono); min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: var(--ink); color: var(--bg) }
+.acao div { min-width: 0 } .acao strong { display: block; font-weight: 600 } .acao span { font-size: 13px; color: var(--muted) }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--body); padding: 10px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); text-decoration: none; border: 0; cursor: pointer }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line) }
+
+/* acervo */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px }
+.tabs button { font: 500 13px var(--body); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.tabs button .n { font-family: var(--mono); opacity: 0.7; margin-left: 6px }
+.bins { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px }
+.bin { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0 }
+.bin h3 { font-size: 18px; font-stretch: 85%; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px }
+.bin h3 .mono { font-size: 13px; color: var(--muted); font-weight: 400 }
+.bin > p { margin: 0 0 10px; font-size: 13px; color: var(--muted) }
+.sk { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px }
+.sk li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13.5px }
+.sk li:first-child { border-top: 0 }
+.sk .nm { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere }
+.sk .st { font: 500 11px var(--mono); color: var(--muted) }
+.sk .ds { grid-column: 2 / 4; font-size: 12.5px; color: var(--muted); line-height: 1.4 }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface) }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--surface-2) }
+tr:last-child td { border-bottom: 0 }
+pre.tree { font: 13px/1.6 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; overflow-x: auto; margin: 0 }
+
+/* aprendizados */
+.busca { width: 100%; max-width: 420px; font: 15px var(--body); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) }
+.apr { columns: 2 380px; column-gap: 12px }
+.apr details { break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; margin-bottom: 12px }
+.apr summary { cursor: pointer; font: 700 17px var(--display); font-stretch: 85%; display: flex; justify-content: space-between; gap: 8px; list-style: none }
+.apr summary::-webkit-details-marker { display: none }
+.apr summary .mono { font-size: 12px; font-weight: 400; color: var(--muted) }
+.apr ul, .apr ol { margin: 10px 0 0; padding-left: 18px; font-size: 14px }
+.apr li { margin: 0 0 6px }
+.apr li.hide { display: none }
+mark { background: var(--accent-soft); color: inherit; border-radius: 2px }
+
+/* histórico */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative }
+.timeline::before { content: ""; position: absolute; left: 96px; top: 6px; bottom: 6px; width: 2px; background: var(--line) }
+.timeline li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 30px; padding: 0 0 22px; position: relative }
+.timeline li::after { content: ""; position: absolute; left: 91px; top: 6px; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); transform: rotate(45deg) }
+.timeline time { font: 500 13px var(--mono); color: var(--muted); text-align: right; padding-top: 1px }
+.timeline h3 { font-size: 18px; font-stretch: 85%; font-weight: 700 }
+.timeline p { margin: 2px 0 0; color: var(--muted); font-size: 14px; max-width: 70ch }
+
+/* melhorias */
+.marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.col h3 { font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 10px; display: flex; align-items: center; gap: 8px }
+.col h3 i { width: 14px; height: 14px; display: inline-block; clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%) }
+.mk { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; margin-bottom: 10px }
+.mk strong { display: block; font-weight: 600; margin-bottom: 4px }
+.mk p { margin: 0; font-size: 13.5px; color: var(--muted) }
+.mk .ef { display: inline-block; margin-top: 8px; font: 500 11px var(--mono); color: var(--muted) }
+
+/* fluxo */
+.fluxo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.passo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; min-width: 0 }
+.passo h3 { font-size: 18px; font-stretch: 85%; margin-bottom: 8px }
+.passo ol { margin: 0; padding-left: 18px; font-size: 14px } .passo li { margin-bottom: 6px }
+.passo .tag { font: 500 11px var(--mono); color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted) }
+
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr); padding-block: 32px 20px }
+  .cells { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .marks, .fluxo { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 520px) {
+  .cells { grid-template-columns: minmax(0, 1fr) }
+  .timeline::before { left: 6px } .timeline li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-left: 28px }
+  .timeline li::after { left: 1px } .timeline time { text-align: left }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important } }
+html { scroll-behavior: smooth }
+</style>
+
+<nav class="jump" aria-label="Seções"><div class="in">
+  <a href="#status">Esta máquina</a><a href="#acervo">O que tem</a><a href="#aprendizados">Aprendizados</a>
+  <a href="#historico">O que foi feito</a><a href="#melhorias">O que melhorar</a><a href="#atualizar">Como atualizar</a>
+</div></nav>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Agência Zipp · kit de edição</div>
+      <h1>Kit de<br>Vídeo <span>Zipp</span></h1>
+      <p>Skills, scripts e aprendizados para editar do jeito da Zipp em qualquer Mac ou PC, com tudo que é pesado no HD do projeto.</p>
+    </div>
+    <div class="monitor" aria-label="Versão e máquina">
+      <div class="eyebrow">Versão do kit</div>
+      <div class="tc" id="tc">--:--:--:--</div>
+      <dl>
+        <dt>Máquina</dt><dd id="m-maq">-</dd>
+        <dt>Kit ativo</dt><dd id="m-raiz">-</dd>
+        <dt>Dados de</dt><dd id="m-ger">-</dd>
+      </dl>
+    </div>
+  </header>
+
+  <section id="status">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="sec-head"><div><div class="eyebrow">Esta máquina</div><h2>Status</h2><p>O que está instalado aqui e o que falta. Atualiza sozinho cada vez que o painel é aberto.</p></div>
+      <a class="btn" id="btn-drive" href="https://drive.google.com/drive/folders/1n9wBJBSutCMHV1dOOkEDKhp8o1E8jXFI" target="_blank" rel="noopener">Abrir pasta no Drive</a></div>
+    <div class="aviso" id="sem-status" hidden>Abra esta página pelo <strong>Painel Kit Video</strong> (no HD do kit ou no pacote) para ver o status desta máquina. Abaixo, o conteúdo do kit.</div>
+    <div class="cells" id="cells"></div>
+    <div class="acoes">
+      <div class="acao"><b class="k">1</b><div><strong>Instalar ou atualizar</strong><span>Escolha o HD do projeto. Se já tiver kit lá, ele junta.</span></div></div>
+      <div class="acao"><b class="k">2</b><div><strong>Atualizar pelo Drive</strong><span>Baixe o zip mais novo do Drive; o painel acha em Downloads.</span></div></div>
+      <div class="acao"><b class="k">4</b><div><strong>Sincronizar com o mestre</strong><span>Traz e leva aprendizados pela pasta mestre.</span></div></div>
+      <div class="acao"><b class="k">5</b><div><strong>Gerar pacote novo</strong><span>Zips com os aprendizados de hoje, para subir no Drive.</span></div></div>
+    </div>
+    <p class="small">Números do menu do painel. Mac: <code>Painel Kit Video (Mac).command</code> · PC: <code>Painel Kit Video (Windows).bat</code></p>
+  </section>
+
+  <section id="acervo">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="sec-head"><div><div class="eyebrow">Acervo</div><h2>O que tem no kit</h2><p>Skills que vão para o Mac/PC, skills do projeto no HD, scripts reaproveitáveis e ferramentas por sistema.</p></div></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="painel-acervo"></div>
+  </section>
+
+  <section id="aprendizados">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="sec-head"><div><div class="eyebrow">Lido pelo /kit-video</div><h2>Aprendizados</h2><p>Regras do Thiago, fluxos que funcionaram e o que o cliente reprovou. Linhas novas de qualquer HD se somam aqui.</p></div>
+      <label class="small" for="busca" style="flex:1 1 260px;max-width:420px">Buscar nos aprendizados<input class="busca" id="busca" type="search" placeholder="ex.: LED, Reels, LUFS"></label></div>
+    <div class="apr" id="apr"></div>
+  </section>
+
+  <section id="historico">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="sec-head"><div><div class="eyebrow">Histórico</div><h2>O que foi feito</h2></div></div>
+    <ol class="timeline">
+      <li><time>27/11/2026</time><div><h3>Kit montado no HD</h3><p>25 skills de projeto (HyperFrames, Remotion, Impeccable, Taste), modelo Whisper large-v3-turbo, Remotion compartilhado em <code>projetos-video</code> e Python de vídeo com OpenCV 4.10.</p></div></li>
+      <li><time>28/11/2026</time><div><h3>FFmpeg completo</h3><p>Estabilização (vidstab), texto, legenda queimada, LUT 3D e loudnorm. Os scripts passam a usar essa versão.</p></div></li>
+      <li><time>29/11/2026</time><div><h3>Skills de texto no Mac</h3><p>ffmpeg-skill, color-grading, 13 skills de Three.js, 18 de motion, Claude Shorts, motion-director e as animation skills pesadas como atalhos para o HD. yt-dlp e Python 3.12.</p></div></li>
+      <li><time>29/11/2026</time><div><h3>Primeiro aftermovie com o kit</h3><p>Evento com aftermovie 16:9 e Reels 9:16. Triagem automática, cor por plano ancorada na pele, música cortada por compassos e o que o cliente reprovou viraram aprendizados e scripts.</p></div></li>
+      <li><time>29/11/2026</time><div><h3>/kit-video e kit portátil</h3><p>Instala em qualquer HD, cada projeto com o seu. Aprendizados somados linha a linha entre HDs, backup antes de cada junção e pacote zip.</p></div></li>
+      <li><time>29/11/2026</time><div><h3>PC, painel e Drive</h3><p>Versão Windows, painel de instalação e update, esta página e pacotes completo e leve na pasta _KIT-VIDEO do Drive.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="melhorias">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="sec-head"><div><div class="eyebrow">Marcadores</div><h2>O que podemos melhorar</h2><p>Em ordem de prioridade. Cor do marcador como na timeline: vermelho primeiro.</p></div></div>
+    <div class="marks">
+      <div class="col"><h3><i style="background:var(--bad)"></i>Alta</h3>
+        <div class="mk"><strong>Testar num PC de verdade</strong><p>A versão Windows foi escrita sem um PC para testar. Na primeira instalação, rode a opção 6 e traga o resultado para ajustar.</p><span class="ef">esforço: 1 sessão</span></div>
+        <div class="mk"><strong>Drive para computador como mestre</strong><p>Com o Google Drive para computador no Mac e no PC, a opção 4 aponta para _KIT-VIDEO e sincroniza com um clique, sem baixar zip.</p><span class="ef">esforço: 15 min por máquina</span></div>
+        <div class="mk"><strong>Scripts sem caminho do Mac</strong><p>Scripts e aprendizados citam caminhos do Mac (FFmpeg do Homebrew, <code>venv-video/bin/python</code>). Fazer cada script achar o FFmpeg e o Python do sistema.</p><span class="ef">esforço: 1 sessão</span></div>
+      </div>
+      <div class="col"><h3><i style="background:var(--warn)"></i>Média</h3>
+        <div class="mk"><strong>Revisar os aprendizados todo mês</strong><p>Uma linha reescrita num HD vira linha nova nos outros. Uma revisão mensal junta repetidas e corta o que envelheceu.</p><span class="ef">esforço: 20 min por mês</span></div>
+        <div class="mk"><strong>Aprendizados por tipo de job</strong><p>Separar evento, depoimento, Reels e motion, para o /kit-video ler só o que serve ao job do dia.</p><span class="ef">esforço: 1 sessão</span></div>
+        <div class="mk"><strong>Histórico de versões automático</strong><p>Cada pacote grava o que entrou desde a versão anterior, e esta página mostra.</p><span class="ef">esforço: meia sessão</span></div>
+      </div>
+      <div class="col"><h3><i style="background:var(--info)"></i>Baixa</h3>
+        <div class="mk"><strong>App com ícone no Dock e no Menu Iniciar</strong><p>Trocar o .command e o .bat por um app de verdade, assinado, para o sistema não bloquear na primeira vez.</p><span class="ef">esforço: 1 sessão</span></div>
+        <div class="mk"><strong>Cópia das skills da Zipp</strong><p>editor-zipp, zipp-motion e video-shotcraft vêm da conta do claude.ai. Guardar uma cópia no kit como segurança.</p><span class="ef">esforço: meia sessão</span></div>
+        <div class="mk"><strong>Ferramentas pesadas por sistema</strong><p>O Python de vídeo já é separado (Mac e PC). Fazer o mesmo com o Remotion, que tem partes diferentes para cada sistema.</p><span class="ef">esforço: meia sessão</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="atualizar">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="sec-head"><div><div class="eyebrow">Fluxos</div><h2>Como instalar e atualizar</h2><p>Nada é apagado: aprendizados se somam por linha, nos outros arquivos vale o mais novo, e vai um backup para <code>kit/.backup</code> antes de cada junção.</p></div></div>
+    <div class="fluxo">
+      <div class="passo"><span class="tag">Máquina ou HD novo</span><h3>Instalar</h3><ol>
+        <li>Baixe <code>kit-video-zipp-completo-…zip</code> do Drive e abra.</li>
+        <li>Dois cliques no painel do seu sistema. No Mac, se bloquear: botão direito, Abrir.</li>
+        <li>Opção 1 e escolha o HD do projeto.</li>
+        <li>Opção 7 baixa o que é pesado (Whisper, Python, Remotion), perguntando antes.</li></ol></div>
+      <div class="passo"><span class="tag">Sem Drive no computador</span><h3>Atualizar pelo zip</h3><ol>
+        <li>No fim do job, opção 5 gera os zips novos.</li>
+        <li>Suba os zips na pasta _KIT-VIDEO (opção 3 abre).</li>
+        <li>Na outra máquina: baixe o zip leve e use a opção 2.</li></ol></div>
+      <div class="passo"><span class="tag">Com Drive no computador</span><h3>Sincronizar</h3><ol>
+        <li>Uma vez por máquina: opção 4 e escolha a pasta _KIT-VIDEO do Drive.</li>
+        <li>No fim de cada job: opção 4 de novo.</li>
+        <li>Ele traz o que veio de outros HDs e leva o que você aprendeu.</li></ol></div>
+    </div>
+    <footer>Kit de Vídeo Zipp · Arquivos: <code>kit/kit.sh</code> (Mac), <code>kit/kit.ps1</code> (PC), guia em <code>kit/COMO-USAR.md</code>.</footer>
+  </section>
+</div>
+
+<script>window.KIT_STATUS={"publico": true, "gerado": "", "sistema": "", "maquina": "", "versao": "2026-11-29 11:06", "raiz": "", "instalado": false, "drive": "https://drive.google.com/drive/folders/1n9wBJBSutCMHV1dOOkEDKhp8o1E8jXFI", "mestre": "", "raizes": [], "skills": [{"nome": "ad-creative-video", "estado": "", "desc": "This skill should be used when the user asks to \"make a video ad\", \"create an animated ad\", \"build a performance/UGC-style ad\", \"batch-produce ad creative variations\", \"generate ad variants for A/B testing\", \"swap headli"}, {"nome": "after-effects", "estado": "", "desc": "This skill should be used when the user asks anything about Adobe After Effects — to \"write an After Effects expression\", \"make a wiggle / loopOut / inertial bounce\", \"rig a control with a slider / null\", \"build a MOGRT "}, {"nome": "animation-principles", "estado": "", "desc": "This skill should be used when the user asks to \"make this animation feel natural\", \"fix motion that feels stiff/floaty/cheap\", \"my animation looks robotic\", \"choose an easing curve\", \"how do I use the Graph Editor\", \"ad"}, {"nome": "beat-sync-editing", "estado": "", "desc": "This skill should be used when the user asks to \"cut to the beat\", \"fix the pacing\", \"edit this sequence\", \"sync cuts to music/BPM\", \"add a match cut / J-cut / L-cut\", \"build a speed ramp\", or \"plan a shot sequence / edi"}, {"nome": "caption-animation", "estado": "", "desc": "This skill should be used when the user asks to \"add animated captions\", \"make TikTok captions\", \"karaoke captions\", \"word-by-word subtitles\", \"auto subtitles\", \"highlight the active word\", \"burn in captions to a video\","}, {"nome": "color-grading", "estado": "", "desc": "Deterministic colour grading / colour correction execution Skill for the AI Video Production Ecosystem. Use it when a caller (normally video-production-agent) has already decided which colour treatment to apply to a vide"}, {"nome": "color-motion", "estado": "", "desc": "This skill should be used when the user asks to \"build a color palette for a motion piece\", \"make a gradient background\", \"animate a color transition\", \"interpolate colors smoothly\", \"fix muddy/gray gradients\", \"convert "}, {"nome": "countdown-video", "estado": "", "desc": "This skill should be used when the user asks to \"make a countdown timer video\", \"create a countdown animation\", \"build a stream starting soon countdown\", \"do an event/launch/sale countdown\", \"animate a mm:ss or dd:hh:mm:"}, {"nome": "ffmpeg-skill", "estado": "", "desc": "'Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4,"}, {"nome": "kinetic-typography", "estado": "", "desc": "This skill should be used when the user asks to \"animate a headline\", \"make a kinetic typography video\", \"do a split-text reveal\", \"stagger text by character/word/line\", \"make a lyric or caption video\", \"animate a variab"}, {"nome": "kit-video", "estado": "", "desc": "Carrega o kit de vídeo da Zipp numa sessão nova (Claude Code ou Codex) - acha o kit no HD do projeto, confere e instala as skills de vídeo no Mac, lê os aprendizados de edição e as regras do Thiago. Use quando o usuário "}, {"nome": "launch-video", "estado": "", "desc": "This skill should be used when the user asks to \"make a launch video\", \"create a product hype/sizzle film\", \"build a teaser/trailer for a drop\", \"do a reveal montage with an end-card CTA\", \"cut a hero video to the beat\","}, {"nome": "logo-animation", "estado": "", "desc": "This skill should be used when the user asks to \"animate our logo\", \"make a logo intro/stinger\", \"build a brand reveal\", \"create an app splash animation\", \"loop a loader logo\", \"draw on our SVG mark\", \"morph an icon into"}, {"nome": "lower-thirds", "estado": "", "desc": "Make animated lower thirds and other broadcast overlays (name straps, corner bugs, subscribe reminders, scripture or song titles) as transparent video files, drawn frame by frame in JavaScript on a canvas and rendered to"}, {"nome": "motion-art-direction", "estado": "", "desc": "This skill should be used when the user asks to \"direct a motion graphics video\", \"do creative/art direction for a video\", \"define a motion language\", \"set the tone and pacing\", \"make the animation feel consistent\", \"dec"}, {"nome": "motion-background", "estado": "", "desc": "This skill should be used when the user asks to \"add an animated background\", \"build a mesh/gradient background\", \"make an aurora/shader background\", \"add constellation/particle background\", \"animated hero background\", o"}, {"nome": "motion-director", "estado": "", "desc": "\"Free: make a 10–20 second animated film of any kind from a description, notes, data, a script, a project or a link, inside Claude Code, Codex or Cursor — a launch teaser, one data point that lands, one idea explained, a"}, {"nome": "remotion-video", "estado": "", "desc": "This skill should be used when the user asks to \"make a video with Remotion\", \"create a programmatic/data-driven video in React\", \"render an MP4/GIF from code\", \"animate with useCurrentFrame/interpolate/spring\", \"sync vi"}, {"nome": "short-form-video", "estado": "", "desc": "This skill should be used when the user asks to \"make a Reels/TikTok/YouTube Shorts video\", \"build a short-form video template\", \"write a hook for a short\", \"edit for retention\", \"add pattern interrupts\", \"make a video l"}, {"nome": "shorts", "estado": "", "desc": ">"}, {"nome": "shot-composition", "estado": "", "desc": "This skill should be used when the user asks to \"compose a frame\", \"set up a grid\", \"plan shot composition\", \"place the focal point\", \"decide where elements enter and exit\", \"add a parallax/camera move\", \"adapt a layout "}, {"nome": "talking-head-b-roll", "estado": "", "desc": "Add b-roll motion graphics to a talking-head video. Transcribes the recording with word timings, decides line by line when the speaker is shown, when a graphic is laid over them and when a full-frame graphic covers them,"}, {"nome": "testimonial-video", "estado": "", "desc": "This skill should be used when the user asks to \"make an animated testimonial\", \"create a quote video\", \"build a review video\", \"turn a customer testimonial into a graphic\", \"animate a customer review\", \"make a social pr"}, {"nome": "threejs-animation", "estado": "", "desc": "\"Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing an"}, {"nome": "threejs-asset-pipeline", "estado": "", "desc": "\"Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. "}, {"nome": "threejs-fundamentals", "estado": "", "desc": "\"Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU and TSL. Use when creating a scene from sc"}, {"nome": "threejs-geometry", "estado": "", "desc": "\"Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or tex"}, {"nome": "threejs-interaction", "estado": "", "desc": "\"Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects,"}, {"nome": "threejs-lighting", "estado": "", "desc": "\"Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-base"}, {"nome": "threejs-loaders", "estado": "", "desc": "\"Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environme"}, {"nome": "threejs-materials", "estado": "", "desc": "\"Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equiv"}, {"nome": "threejs-performance", "estado": "", "desc": "\"Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particle"}, {"nome": "threejs-postprocessing", "estado": "", "desc": "\"Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color gradin"}, {"nome": "threejs-react-three-fiber", "estado": "", "desc": "\"Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL"}, {"nome": "threejs-shaders", "estado": "", "desc": "\"Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a cu"}, {"nome": "threejs-textures", "estado": "", "desc": "\"Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps,"}], "projeto": ["figma", "hyperframes", "hyperframes-cli", "hyperframes-registry", "impeccable", "media-use", "remotion-best-practices", "remotion-captions", "remotion-create", "remotion-docs", "remotion-elements", "remotion-interactivity", "remotion-license", "remotion-maps", "remotion-markup", "remotion-multimedia", "remotion-render", "remotion-saas", "remotion-studio", "remotion-to-hyperframes", "remotion-upgrade", "reverse-any-video", "slideshow", "style-sampling", "taste-skill"], "atalhos": ["breakdown", "dan-koe", "graph", "kurzgesagt", "low-poly", "map-route", "minecraft", "minimalistic-graphics", "stick-figure", "zach-3d-films", "zach-d-films"], "scripts": ["cor2.py", "montar2.py", "mosaico_n.py", "roteiro_reels_v6.py", "roteiro_v6.py", "triagem.py"], "ferramentas": [], "backups": 0, "aprendizados": "## Regras fixas do Thiago\n- Nunca travessão (traço longo) em texto, lettering, legenda ou relatório.\n- Nunca apagar mídia original. Pastas com \"Não Usar\" no nome ficam fora (comparar o nome em NFC).\n- Material de cliente não vai para serviço externo sem autorização (Whisper roda local; nada de ElevenLabs com material do cliente sem ok).\n- Instalador de terceiro: ler o código primeiro e copiar as pastas, nunca rodar às cegas.\n- Skills (texto) ficam no Mac em `~/.claude/skills`. Peso, render, temporário e modelo ficam no HD `THIAGO FERRI/CLAUDE CODEX`.\n\n## Ambiente\n- FFmpeg completo: `/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg` (vidstab, lut3d, loudnorm). O do PATH é o básico.\n- Python de vídeo: `CLAUDE CODEX/ferramentas/venv-video/bin/python -I` (OpenCV 4.10 com Haar; 5.x não tem Haar).\n- Whisper local: `whisper-cli -m CLAUDE CODEX/ferramentas/whisper-modelos/ggml-large-v3-turbo.bin -l pt -osrt`. Tempo por palavra: `-ml 1 -sow`.\n- Remotion compartilhado em `projetos-video/node_modules` (nunca `npm install` dentro do projeto). Render com o Chrome do Mac (`render.mjs`). ProRes 4444 com alfa para camadas por cima do vídeo.\n- Scripts reaproveitáveis em `CLAUDE CODEX/kit/scripts/`: `triagem.py`, `mosaico_n.py`, `cor2.py`, `montar2.py` e roteiros de exemplo (`roteiro_v6.py`, `roteiro_reels_v6.py`).\n\n## Fluxo de evento (aftermovie) que funcionou\n1. **Triagem automática** de todos os clipes (nitidez, tremor, brilho, rostos, folha de 8 quadros), em processos paralelos, incremental.\n2. **Ver tudo antes de escolher**: mosaicos de 6 clipes por imagem (`mosaico_n.py`). A métrica só elimina o ruim; a escolha é por expressão e vida.\n3. **Transcrever as falas** e achar 2 ou 3 frases reais para costurar a história (boas-vindas, frase de emoção, \"vamos aproveitar a festa\"). Conferir o recorte exato com Whisper no trecho cortado.\n4. **Roteiro em storytelling cronológico** pelo cronograma (pastas por horário): chegada, palco, patrocinadores, cerimônia, prêmio, homenagem (ápice), sorteio, baile, foto final, vinheta.\n5. **Folha de conferência** do roteiro (primeiro, meio e último quadro de cada plano) antes de renderizar: pega plano que começa em costas, placa na frente do rosto ou fim do clipe.\n6. **Render por plano com cache** (só refaz o que mudou), depois mix e loudness.\n\n## O que o cliente reprovou e como resolver\n- **Cor \"sem graça\" ou rosto verde de LED**: usar `cor2.py` (LUT por plano). Exposição pelo rosto em luz linear (pele L* 63, sem estourar o brilho do rosto), balanço pelo desvio da pele (a*/b* para 15/19), curva em S com preto de verdade, LED verde/ciano/azul dessaturado, look quente único. Sempre mostrar a folha bruto x novo antes de montar.\n- **Pessoas repetidas**: no máximo 2 planos seguidos e 4 no vídeo por pessoa; anotar quem aparece em cada plano escolhido.\n- **Falta de estabilização**: vidstab em todos os planos, no enquadramento final de cada formato (o recorte 9:16 amplia o tremor).\n- **Falta de emoção**: ápice em câmera lenta com dip to white no drop da música, fala real por baixo, público reagindo entre os momentos, respiro (corte seco da música, preto de 0,5 s e uma fala) antes da festa.\n- **Abertura**: plano parado de rosto longo e decoração com gente passando foram reprovados. Decoração vazia em câmera lenta e rosto sorrindo com movimento funcionam.\n\n## Música\n- Marcar BPM, tempo 1 e frases de 8 compassos (grade `T(compasso, batida)`, corte 1 quadro antes).\n- Estender ou encurtar repetindo frases de 8 compassos nos pontos de maior semelhança espectral, emenda de 40 ms.\n- Usar o drop duas vezes: um na entrada do palco, outro no ápice.\n- Na festa, trocar a trilha pelo **som real da banda** e cortar na batida dela (estimar BPM e fase pelo onset). Voltar à trilha só no golpe final.\n\n## Motion\n- Títulos de capítulo com a hora do cronograma (\"20H50 / NOME DO MOMENTO\"), 2,8 s, na fonte e cores da marca.\n- Troca rápida de patrocinadores: placas reais da decoração, 1 batida cada, placa centralizada e no mesmo tamanho (zoom por plano).\n- Vinheta de abertura cobrindo o fim da introdução e revelando o drop. Vinheta de fechamento com patrocinadores por cota.\n- Efeitos sonoros sintetizados (riser antes do drop, impacto no drop, whoosh nas trocas), sem material de terceiros.\n\n## Formatos\n- YouTube 1920x1080 29,97, -14 LUFS, pico -1 dBTP, H.264 high, Rec.709 marcado.\n- Reels 1080x1920 com 60 a 90 s: roteiro próprio mais curto, gancho com rosto no primeiro segundo, recorte 9:16 do 4K centrado pelos rostos (automático), títulos a partir de 300 px do topo, nada importante nos 670 px de baixo nem nos 230 px da direita na parte de baixo. Vinheta vertical própria (não espremer a horizontal).\n- Telão de LED (quando houver): montar 16:9 e encaixar numa moldura do tamanho do painel."};</script>
+<script>
+(function () {
+  var S = window.KIT_STATUS || null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var inline = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>'); };
+
+  // ---------- cabeçalho ----------
+  var PUB = !!(S && S.publico);
+  if (PUB) {
+    document.querySelector('#status .sec-head h2').textContent = 'Painel e Drive';
+    document.querySelector('#status .sec-head p').textContent = 'Versão pública do kit: skills, aprendizados e como instalar. O status de cada máquina aparece só no painel local.';
+    document.querySelector('nav.jump a[href="#status"]').textContent = 'Painel';
+  }
+  if (S) {
+    var v = (S.versao || '').match(/(\d{4})-(\d{2})-(\d{2})\s*(\d{2}):(\d{2})/);
+    $('tc').textContent = v ? v[3] + '.' + v[2] + '.' + v[1].slice(2) + '  ' + v[4] + ':' + v[5] + ':00:00' : 'sem versão';
+    $('m-maq').textContent = PUB ? 'versão pública' : (S.maquina || '?') + ' · ' + S.sistema;
+    $('m-raiz').textContent = PUB ? S.skills.length + ' skills · ' + (S.projeto.length + S.atalhos.length) + ' no HD' : (S.raiz || 'nenhum conectado');
+    if (PUB) document.querySelector('.monitor dt:nth-of-type(2)').textContent = 'Acervo';
+    $('m-ger').textContent = S.gerado;
+    if (S.drive) $('btn-drive').href = S.drive;
+  } else {
+    $('sem-status').hidden = false;
+    $('m-maq').textContent = 'abra pelo painel'; $('m-raiz').textContent = '-'; $('m-ger').textContent = '-';
+  }
+
+  // ---------- status ----------
+  var cores = { ok: 'var(--ok)', atualizar: 'var(--warn)', falta: 'var(--bad)', atalho: 'var(--info)' };
+  var nomes = { ok: 'em dia', atualizar: 'atualizar', falta: 'faltando', atalho: 'atalho' };
+  if (S && !PUB) {
+    var cont = { ok: 0, atualizar: 0, falta: 0, atalho: 0 };
+    S.skills.forEach(function (k) { cont[k.estado] = (cont[k.estado] || 0) + 1; });
+    var tot = S.skills.length || 1;
+    var bar = ['ok', 'atualizar', 'falta', 'atalho'].map(function (e) { return cont[e] ? '<i style="width:' + (cont[e] / tot * 100) + '%;background:' + cores[e] + '"></i>' : ''; }).join('');
+    var leg = ['ok', 'atualizar', 'falta'].map(function (e) { return '<span><span class="dot" style="background:' + cores[e] + '"></span>' + cont[e] + ' ' + nomes[e] + '</span>'; }).join('');
+    var fOk = S.ferramentas.filter(function (f) { return f.ok; }).length;
+    var falt = S.ferramentas.filter(function (f) { return !f.ok; });
+    var linhas = (S.aprendizados.match(/^\s*(-|\d+\.)\s/gm) || []).length;
+    var secs = (S.aprendizados.match(/^## /gm) || []).length;
+    $('cells').innerHTML =
+      '<div class="cell"><div class="eyebrow">Kits conectados</div><div class="big">' + S.raizes.length + '<small>' + (S.raizes.length === 1 ? 'HD' : 'HDs') + '</small></div>' +
+        '<div class="small">' + (S.raizes.map(esc).join('<br>') || 'nenhum') + '</div><div class="small">Mestre: ' + (S.mestre ? esc(S.mestre) : 'não definido') + '</div></div>' +
+      '<div class="cell"><div class="eyebrow">Skills no ' + S.sistema + '</div><div class="big">' + cont.ok + '<small>de ' + S.skills.length + ' em dia</small></div><div class="bar">' + bar + '</div><div class="legend">' + leg + '</div></div>' +
+      '<div class="cell"><div class="eyebrow">Ferramentas</div><div class="big">' + fOk + '<small>de ' + S.ferramentas.length + ' ok</small></div>' +
+        (falt.length ? '<div class="chips">' + falt.map(function (f) { return '<span class="chip bad" title="' + esc(f.dica) + '">' + esc(f.nome) + '</span>'; }).join('') + '</div><div class="small">' + esc(falt[0].dica) + (falt.length > 1 ? ' …' : '') + '</div>' : '<div class="small">Tudo pronto para editar.</div>') + '</div>' +
+      '<div class="cell"><div class="eyebrow">Aprendizados</div><div class="big">' + linhas + '<small>linhas em ' + secs + ' seções</small></div><div class="small">' + S.backups + ' backup(s) de junção guardados em kit/.backup</div></div>';
+  } else { $('cells').hidden = true; }
+  if (PUB) $('sem-status').hidden = true;
+
+  // ---------- acervo ----------
+  var grupos = [
+    ['Kit e edição', 'Base do job: carregar o kit, cortar, cor e ritmo.', /^(kit-video|ffmpeg-skill|color-grading|beat-sync-editing|after-effects|shot-composition|color-motion)$/],
+    ['Motion e animação', 'Movimento, tipografia animada, legendas e Remotion.', /^(animation-principles|kinetic-typography|motion-.*|logo-animation|lower-thirds|caption-animation|countdown-video|remotion-video)$/],
+    ['Formatos e anúncios', 'Reels, anúncios, lançamento, depoimento e cortes.', /^(ad-creative-video|launch-video|short-form-video|testimonial-video|talking-head-b-roll|shorts)$/],
+    ['3D com Three.js', 'Cenas 3D para motion e Remotion.', /^threejs-/]
+  ];
+  var scriptsDesc = {
+    'triagem.py': 'Triagem incremental dos brutos: nitidez, tremor, brilho, rostos e folha de contato de 8 quadros por clipe.',
+    'mosaico_n.py': 'Mosaico de vários clipes por imagem, para ver tudo antes de escolher.',
+    'cor2.py': 'Cor por plano com LUT 3D ancorada na pele, look único, LED dessaturado.',
+    'montar2.py': 'Motor de montagem 16:9 e 9:16: tempo, enquadramento, estabilização, render por plano com cache e mix.',
+    'roteiro_v6.py': 'Roteiro de exemplo do aftermovie (storytelling cronológico, trilha por compassos).',
+    'roteiro_reels_v6.py': 'Roteiro de exemplo do Reels de ~85 s com centro 9:16 automático pelos rostos.'
+  };
+  var padraoSkills = ['kit-video','ffmpeg-skill','color-grading','beat-sync-editing','after-effects','shot-composition','color-motion','animation-principles','kinetic-typography','motion-art-direction','motion-background','motion-director','logo-animation','lower-thirds','caption-animation','countdown-video','remotion-video','ad-creative-video','launch-video','short-form-video','testimonial-video','talking-head-b-roll','shorts','threejs-animation','threejs-asset-pipeline','threejs-fundamentals','threejs-geometry','threejs-interaction','threejs-lighting','threejs-loaders','threejs-materials','threejs-performance','threejs-postprocessing','threejs-react-three-fiber','threejs-shaders','threejs-textures'];
+  var skills = S ? S.skills : padraoSkills.map(function (n) { return { nome: n, estado: '', desc: '' }; });
+  var projeto = S && S.projeto.length ? S.projeto : ['hyperframes','hyperframes-cli','hyperframes-registry','media-use','reverse-any-video','style-sampling','slideshow','figma','remotion-to-hyperframes','remotion-best-practices','remotion-create','remotion-captions','remotion-render','remotion-studio','remotion-multimedia','remotion-elements','remotion-interactivity','remotion-markup','remotion-maps','remotion-docs','remotion-upgrade','remotion-saas','remotion-license','impeccable','taste-skill'];
+  var atalhos = S && S.atalhos.length ? S.atalhos : ['breakdown','dan-koe','graph','kurzgesagt','low-poly','map-route','minecraft','minimalistic-graphics','stick-figure','zach-3d-films','zach-d-films'];
+  var scripts = S ? S.scripts : Object.keys(scriptsDesc);
+
+  function curta(d) { d = d || ''; var m = d.replace(/^This skill should be used when the user asks to /i, 'Para ').split(/(?<=[.!?])\s/)[0]; return m.length > 150 ? m.slice(0, 147) + '…' : m; }
+  function lista(arr) {
+    return '<ul class="sk">' + arr.map(function (k) {
+      var e = k.estado; var dot = e ? '<span class="dot" style="background:' + cores[e] + '"></span>' : '<span class="dot" style="background:var(--line)"></span>';
+      return '<li>' + dot + '<span class="nm">' + esc(k.nome) + '</span><span class="st">' + (e ? nomes[e] : '') + '</span>' + (k.desc ? '<span class="ds">' + esc(curta(k.desc)) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function binsSkills() {
+    var usados = {}; var html = '<div class="bins">';
+    grupos.forEach(function (g) {
+      var it = skills.filter(function (k) { return g[2].test(k.nome); }); it.forEach(function (k) { usados[k.nome] = 1; });
+      if (it.length) html += '<div class="bin"><h3>' + g[0] + '<span class="mono">' + it.length + '</span></h3><p>' + g[1] + '</p>' + lista(it) + '</div>';
+    });
+    var resto = skills.filter(function (k) { return !usados[k.nome]; });
+    if (resto.length) html += '<div class="bin"><h3>Outras<span class="mono">' + resto.length + '</span></h3><p>Skills adicionadas depois.</p>' + lista(resto) + '</div>';
+    return html + '</div>';
+  }
+  function nomesBin(t, p, arr) { return '<div class="bin"><h3>' + t + '<span class="mono">' + arr.length + '</span></h3><p>' + p + '</p><div class="chips">' + arr.map(function (n) { return '<span class="chip">' + esc(n) + '</span>'; }).join('') + '</div></div>'; }
+  var abas = [
+    ['skills', 'Skills do kit', skills.length, binsSkills],
+    ['hd', 'Skills do HD', projeto.length + atalhos.length, function () {
+      return '<div class="bins">' + nomesBin('Skills de projeto', 'Ficam em .claude/skills do HD e aparecem quando o Claude abre na pasta do kit. Vão no zip completo.', projeto) +
+        nomesBin('Animações pesadas (atalhos)', 'Código de ~1,5 GB em projetos-video/claude-animation-skills; o instalador cria atalhos no Mac. Fora do zip.', atalhos) + '</div>'; }],
+    ['scripts', 'Scripts', scripts.length, function () {
+      return '<div class="tbl"><table><thead><tr><th>Script</th><th>Para quê</th></tr></thead><tbody>' + scripts.map(function (s) { return '<tr><td class="mono">' + esc(s) + '</td><td>' + esc(scriptsDesc[s] || '') + '</td></tr>'; }).join('') +
+        '</tbody></table></div><p class="small">Copie para <code>PROJETO/scripts/</code> do job e adapte. Os originais do kit não são editados.</p>'; }],
+    ['ferramentas', 'Ferramentas', 8, function () {
+      var rows = [
+        ['FFmpeg completo', 'brew install ffmpeg-full', 'winget install Gyan.FFmpeg', 'Mac/PC'],
+        ['Whisper (transcrição local)', 'brew install whisper-cpp', 'whisper-bin-x64.zip (GitHub releases)', 'Mac/PC'],
+        ['Modelo large-v3-turbo', 'ferramentas/whisper-modelos', 'o mesmo arquivo serve', 'HD'],
+        ['Python de vídeo (OpenCV 4.10)', 'ferramentas/venv-video', 'ferramentas/venv-video-win', 'HD'],
+        ['Node.js', 'brew install node', 'winget install OpenJS.NodeJS.LTS', 'Mac/PC'],
+        ['Remotion compartilhado', 'projetos-video/node_modules', 'o mesmo (npm install acrescenta o do PC)', 'HD'],
+        ['yt-dlp', 'brew install yt-dlp', 'winget install yt-dlp.yt-dlp', 'Mac/PC'],
+        ['Python 3.12', 'brew install python@3.12', 'winget install Python.Python.3.12', 'Mac/PC']];
+      return '<div class="tbl"><table><thead><tr><th>Ferramenta</th><th>Mac</th><th>PC</th><th>Onde fica</th></tr></thead><tbody>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td><code>' + esc(r[1]) + '</code></td><td><code>' + esc(r[2]) + '</code></td><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table></div>'; }],
+    ['pastas', 'Pastas', 5, function () {
+      return '<pre class="tree">CLAUDE CODEX/                 (nome escolhido na instalação)\n' +
+        '├── Painel Kit Video (Mac).command\n├── Painel Kit Video (Windows).bat\n' +
+        '├── kit/                      aprendizados, skills, scripts, kit.sh, kit.ps1\n│   ├── painel/               esta página\n│   ├── .backup/              cópia antes de cada junção\n│   └── .kit-video            marca a pasta como kit\n' +
+        '├── .claude/skills/           skills de projeto\n├── ferramentas/              Whisper, Python de vídeo, modelo de motion\n├── projetos-video/           projetos Remotion (node_modules compartilhado)\n└── temp/                     temporários (pode apagar depois do job)</pre>'; }]
+  ];
+  var atual = 'skills';
+  function render() {
+    $('tabs').innerHTML = abas.map(function (a) { return '<button role="tab" aria-selected="' + (a[0] === atual) + '" data-a="' + a[0] + '">' + a[1] + '<span class="n">' + a[2] + '</span></button>'; }).join('');
+    abas.forEach(function (a) { if (a[0] === atual) $('painel-acervo').innerHTML = a[3](); });
+  }
+  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; atual = b.dataset.a; render(); });
+  render();
+
+  // ---------- aprendizados ----------
+  var md = S ? S.aprendizados : (window.KIT_APRENDIZADOS || '');
+  function blocos(txt) {
+    var out = [], cur = null;
+    txt.split(/\r?\n/).forEach(function (l) {
+      if (/^## /.test(l)) { cur = { t: l.slice(3).trim(), linhas: [] }; out.push(cur); return; }
+      if (cur && /^\s*(-|\d+\.)\s/.test(l)) cur.linhas.push({ ord: /^\s*\d+\./.test(l), txt: l.replace(/^\s*(-|\d+\.)\s+/, '') });
+      else if (cur && l.trim() && cur.linhas.length) cur.linhas[cur.linhas.length - 1].txt += ' ' + l.trim();
+    });
+    return out;
+  }
+  var B = blocos(md);
+  function renderApr(q) {
+    q = (q || '').trim().toLowerCase();
+    if (!B.length) { $('apr').innerHTML = '<p class="small">Abra pelo painel para ler os aprendizados deste kit.</p>'; return; }
+    $('apr').innerHTML = B.map(function (b) {
+      var ord = b.linhas.length && b.linhas[0].ord; var vis = 0;
+      var lis = b.linhas.map(function (l) {
+        var hit = !q || l.txt.toLowerCase().indexOf(q) >= 0; if (hit) vis++;
+        var h = inline(l.txt); if (q && hit) h = h.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+        return '<li' + (hit ? '' : ' class="hide"') + '>' + h + '</li>';
+      }).join('');
+      if (q && !vis) return '';
+      return '<details open><summary>' + esc(b.t) + '<span class="mono">' + (q ? vis + '/' : '') + b.linhas.length + '</span></summary><' + (ord ? 'ol' : 'ul') + '>' + lis + '</' + (ord ? 'ol' : 'ul') + '></details>';
+    }).join('') || '<p class="small">Nada encontrado.</p>';
+  }
+  $('busca').addEventListener('input', function (e) { renderApr(e.target.value); });
+  renderApr('');
+})();
+</script>
